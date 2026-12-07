@@ -1,0 +1,18 @@
+# The `pulsar.platform_ios` plugin's descriptor. A project enables or disables it in its
+# Pulsar.toml (`[plugins]`); disabled, its targets are not checked and its
+# devices are not looked for. Its root crate carries this file
+# (`pulsar_plugins::installed!`).
+id = "pulsar.platform_ios"
+name = "iOS"
+description = "iOS as a build target: Xcode checks, packaging the game as an app, and installing it on iPhones, iPads and simulators"
+enabled_by_default = true
+provides = []
+requires = [
+  { id = "pulsar.platform_macos.api" },
+]
+
+# The plugin's root crate (the package in this directory): the one place it
+# registers everything it contributes. Build tooling only: a game never links
+# it.
+root = "platform_ios_plugin"
+editor_only = true
