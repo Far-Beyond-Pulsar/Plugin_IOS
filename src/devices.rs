@@ -75,6 +75,10 @@ fn parse_simulators(json: &str) -> Vec<ConnectedDevice> {
     };
     let mut found = Vec::new();
     for (runtime, entries) in runtimes {
+        // Watches, televisions and headsets are simulated too.
+        if !runtime.contains("SimRuntime.iOS-") {
+            continue;
+        }
         for entry in entries.as_array().into_iter().flatten() {
             if entry["state"] != "Booted" {
                 continue;
@@ -210,6 +214,8 @@ mod tests {
         let json = r#"{"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-18-0": [
             {"name": "iPhone 16", "udid": "AAAA", "state": "Booted"},
             {"name": "Off", "udid": "BBBB", "state": "Shutdown"}
+        ], "com.apple.CoreSimulator.SimRuntime.watchOS-11-0": [
+            {"name": "Watch", "udid": "CCCC", "state": "Booted"}
         ]}}"#;
         let found = parse_simulators(json);
         assert_eq!(found.len(), 1);
