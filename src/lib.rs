@@ -38,7 +38,16 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
         label: "iOS",
         handles,
         requirements: platform_macos_api::xcode::requirements,
-        build_settings: |_| Ok(BuildSettings::default()),
+        // Without it rustc and the C compiler each build for their own
+        // default, not for what the app says it needs.
+        build_settings: |_| {
+            Ok(BuildSettings {
+                env: vec![(
+                    package::DEPLOYMENT_VARIABLE.to_owned(),
+                    package::deployment_target(),
+                )],
+            })
+        },
         devices: Some(|| Box::pin(devices::scan())),
         prepare: Some(|context| pulsar_platforms::entry::prepare(context, &ENTRY)),
         package: Some(|request| Box::pin(package::package(request))),
