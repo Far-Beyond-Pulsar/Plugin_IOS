@@ -1,0 +1,8 @@
+"App": "アプリ"
+"How the game is packaged as an iOS app": "ゲームを iOS アプリとしてパッケージする方法"
+"The app's bundle identifier. Empty: one made from the game's name": "アプリのバンドル ID。空欄: ゲーム名から作成"
+"Bundle Identifier": "バンドル ID"
+"The certificate that signs the app for a phone or tablet (`security find-identity -v -p codesigning`). Simulators need none": "スマートフォンやタブレット向けにアプリに署名する証明書（`security find-identity -v -p codesigning`）。シミュレーターには不要"
+"Signing Identity": "署名 ID"
+"The provisioning profile for a phone or tablet, relative to the project": "スマートフォンやタブレット用のプロビジョニングプロファイル（プロジェクトからの相対パス）"
+"Provisioning Profile": "プロビジョニングプロファイル"

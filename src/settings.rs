@@ -50,32 +50,34 @@ pub(crate) fn register(config: &'static ConfigManager) {
                 multiline: false,
             })
     };
-    let schema = NamespaceSchema::new("iOS", "How the game is packaged as an iOS app")
-        .setting(
-            BUNDLE_ID,
-            text(
-                "The app's bundle identifier. Empty: one made from the game's name",
-                "Bundle Identifier",
-                "com.studio.game",
-            ),
-        )
-        .setting(
-            IDENTITY,
-            text(
-                "The certificate that signs the app for a phone or tablet \
-                 (`security find-identity -v -p codesigning`). Simulators need none",
-                "Signing Identity",
-                "Apple Development: name (team)",
-            ),
-        )
-        .setting(
-            PROFILE,
-            text(
-                "The provisioning profile for a phone or tablet, relative to the project",
-                "Provisioning Profile",
-                "signing/game.mobileprovision",
-            ),
-        );
+    let schema = NamespaceSchema::new(
+        "iOS",
+        "How the game is packaged as an iOS app",
+    )
+    .setting(
+        BUNDLE_ID,
+        text(
+            "The app's bundle identifier. Empty: one made from the game's name",
+            "Bundle Identifier",
+            "com.studio.game",
+        ),
+    )
+    .setting(
+        IDENTITY,
+        text(
+            "The certificate that signs the app for a phone or tablet (`security find-identity -v -p codesigning`). Simulators need none",
+            "Signing Identity",
+            "Apple Development: name (team)",
+        ),
+    )
+    .setting(
+        PROFILE,
+        text(
+            "The provisioning profile for a phone or tablet, relative to the project",
+            "Provisioning Profile",
+            "signing/game.mobileprovision",
+        ),
+    );
     let _ = config.register(NAMESPACE, OWNER, schema);
 }
 
