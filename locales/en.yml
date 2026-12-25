@@ -1,0 +1,8 @@
+"App": "App"
+"How the game is packaged as an iOS app": "How the game is packaged as an iOS app"
+"The app's bundle identifier. Empty: one made from the game's name": "The app's bundle identifier. Empty: one made from the game's name"
+"Bundle Identifier": "Bundle Identifier"
+"The certificate that signs the app for a phone or tablet (`security find-identity -v -p codesigning`). Simulators need none": "The certificate that signs the app for a phone or tablet (`security find-identity -v -p codesigning`). Simulators need none"
+"Signing Identity": "Signing Identity"
+"The provisioning profile for a phone or tablet, relative to the project": "The provisioning profile for a phone or tablet, relative to the project"
+"Provisioning Profile": "Provisioning Profile"

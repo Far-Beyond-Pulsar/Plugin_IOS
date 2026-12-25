@@ -1,0 +1,8 @@
+"App": "应用"
+"How the game is packaged as an iOS app": "游戏如何打包为 iOS 应用"
+"The app's bundle identifier. Empty: one made from the game's name": "应用的捆绑标识符。留空：根据游戏名称生成"
+"Bundle Identifier": "捆绑标识符"
+"The certificate that signs the app for a phone or tablet (`security find-identity -v -p codesigning`). Simulators need none": "为手机或平板签名应用的证书（`security find-identity -v -p codesigning`）。模拟器不需要"
+"Signing Identity": "签名身份"
+"The provisioning profile for a phone or tablet, relative to the project": "用于手机或平板的预置描述文件，相对于项目"
+"Provisioning Profile": "预置描述文件"

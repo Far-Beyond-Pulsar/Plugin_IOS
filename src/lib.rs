@@ -4,6 +4,9 @@
 //! builds only on a Mac); [`devices`] lists iPhones, iPads and simulators;
 //! [`package`] makes a build an `.app`, and [`ship`] installs and starts it.
 
+// The settings' text, in the Interface Language (`locales/`).
+rust_i18n::i18n!("locales", fallback = "en");
+
 mod devices;
 mod package;
 mod settings;
@@ -22,6 +25,8 @@ const ENTRY: pulsar_platforms::entry::Entry = pulsar_platforms::entry::Entry {
 };
 
 pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
+    // Text registered in English, translated where shown (`locales/`).
+    pulsar_plugins::translations!(p);
     p.add(pulsar_plugins::PluginIcon {
         origin: p.origin(),
         format: pulsar_plugins::IconFormat::Svg,
